@@ -19,6 +19,11 @@ jobs:
           cache: npm
       - name: Instalar dependências do lockfile
         run: npm ci --no-audit --no-fund
+      - name: Criar configuração fictícia exclusiva do CI
+        shell: bash
+        run: |
+          mkdir -p src/config
+          printf '%s\n' "export const APIkey = 'ci-placeholder-not-a-real-key';" > src/config/key.js
       - name: Compilar aplicação
         run: npm run build
       - name: Executar testes existentes
