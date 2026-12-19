@@ -1,0 +1,25 @@
+name: React - build e testes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Instalar dependências do lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Compilar aplicação
+        run: npm run build
+      - name: Executar testes existentes
+        run: npm test -- --watchAll=false --passWithNoTests
